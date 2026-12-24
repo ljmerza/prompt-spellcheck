@@ -1,6 +1,6 @@
 {
   "name": "prompt-spellcheck",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Fixes spelling and typos in each typed prompt with a fast model before the main model reads it",
   "icon": "./assets/icon.png",
   "author": {

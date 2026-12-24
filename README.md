@@ -42,6 +42,35 @@ The check runs on every prompt you type. Toggle it with:
 
 The setting persists across sessions.
 
+## Voice glossary
+
+Dictation mishears names and jargon the same way every time. Put a `.claude/voice-glossary.md` in your project, or in any folder above it, and the plugin corrects those too:
+
+```markdown
+## Always
+
+- Jira: giro, jiro
+- pay run: pay rent
+
+## Depends
+
+- Jira: gear, guitar (when it means tickets)
+```
+
+- **Always** forms are swapped by code, as whole words, on every checked prompt.
+- **Depends** forms are ordinary words too. The model is told about the ones your prompt contains and decides from the sentence.
+- The right words are never "corrected" into something else.
+- When a prompt changes, the session also gets your original words, in case a correction was wrong.
+
+It learns as you go. When you correct a misheard word ("no, I said Jira, not gear"), Claude adds it with the `voice_glossary` tool, and a toast shows what was added. By hand:
+
+```
+/spellcheck add giro = Jira
+/spellcheck remove giro
+```
+
+The file can be a symlink to one kept elsewhere. Without a glossary, none of this is active.
+
 ## What it skips
 
 - Slash commands (`/…`) and shell-mode input (`!…`)
